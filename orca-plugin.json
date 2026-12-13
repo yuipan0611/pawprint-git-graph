@@ -1,11 +1,11 @@
 {
   "manifestVersion": 2,
-  "id": "pawprint-gitgraph",
+  "id": "pawprint-git-graph",
   "name": "Pawprint GitGraph",
-  "version": "0.1.0",
-  "description": "Explore the active Orca workspace’s Git history with cat-paw branches, commit details and guarded remote operations.",
-  "repository": "https://github.com/yuipan0611/pawprint-gitgraph",
-  "homepage": "https://github.com/yuipan0611/pawprint-gitgraph/issues",
+  "version": "0.1.1",
+  "description": "Follow Git branches as cat paws in the Orca sidebar. Pick a commit to read its message and see which files changed.",
+  "repository": "https://github.com/yuipan0611/pawprint-git-graph",
+  "homepage": "https://github.com/yuipan0611/pawprint-git-graph/issues",
   "license": "MIT",
   "icon": "assets/icon.png",
   "cover": {
@@ -13,6 +13,11 @@
     "alt": "Pawprint GitGraph and a cat-paw history graph from the Field Notes example repository."
   },
   "screenshots": [
+    {
+      "path": "assets/merge-demo.webp",
+      "alt": "The Field Notes Git graph with a merge commit selected, showing its message and two changed files.",
+      "caption": "Pick a commit to see what changed. Merge details show the changes relative to the first parent."
+    },
     {
       "path": "assets/desktop.webp",
       "alt": "Orca panels showing a merge commit’s message and changed files, and a 300-pixel-wide history graph.",
