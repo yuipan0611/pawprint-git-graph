@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 2,
+  "id": "pawprint-gitgraph",
+  "name": "Pawprint GitGraph",
+  "version": "0.1.0",
+  "description": "Explore the active Orca workspace’s Git history with cat-paw branches, commit details and guarded remote operations.",
+  "repository": "https://github.com/yuipan0611/pawprint-gitgraph",
+  "homepage": "https://github.com/yuipan0611/pawprint-gitgraph/issues",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.webp",
+    "alt": "Pawprint GitGraph and a cat-paw history graph from the Field Notes example repository."
+  },
+  "screenshots": [
+    {
+      "path": "assets/desktop.webp",
+      "alt": "Orca panels showing a merge commit’s message and changed files, and a 300-pixel-wide history graph.",
+      "caption": "Merge details and narrow sidebar with the Field Notes example repository."
+    }
+  ],
+  "engines": { "orca": ">=1.4.306" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "gitgraph",
+        "title": "Pawprint GitGraph",
+        "entry": "editor/main.ts",
+        "ui": "html",
+        "icon": {
+          "mode": "fill",
+          "path": "M12 10c2.8 0 3.7 2.4 5.6 4.1 3.1 2.7 1.8 6.1-1.4 6.1-1.6 0-2.8-1.2-4.2-1.2s-2.6 1.2-4.2 1.2c-3.2 0-4.5-3.4-1.4-6.1C8.3 12.4 9.2 10 12 10ZM3.6 6.7c1.3-.5 2.8.6 3.3 2.2.5 1.5 0 3-1.2 3.5-1.3.4-2.8-.6-3.3-2.2-.6-1.6 0-3.1 1.2-3.5ZM8.6 3.1c1.4-.2 2.7 1.1 2.9 2.8.3 1.8-.5 3.3-1.9 3.5-1.4.2-2.6-1.1-2.9-2.8-.3-1.8.6-3.3 1.9-3.5ZM15.4 3.1c1.3.2 2.2 1.7 1.9 3.5-.3 1.7-1.5 3-2.9 2.8-1.4-.2-2.2-1.7-1.9-3.5.2-1.7 1.5-3 2.9-2.8ZM20.4 6.7c1.2.4 1.8 1.9 1.2 3.5-.5 1.6-2 2.6-3.3 2.2-1.2-.5-1.7-2-1.2-3.5.5-1.6 2-2.7 3.3-2.2Z"
+        }
+      }
+    ]
+  },
+  "capabilities": [{ "kind": "workspace:read" }]
+}
