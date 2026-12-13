@@ -1,5 +1,7 @@
 # Pawprint GitGraph
 
+![Pawprint GitGraph exploring branches and merge details in the Orca sidebar](assets/cover.webp)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 Pawprint GitGraph draws the selected Orca workspace’s Git history as cat paws with rounded branches. It runs in the right sidebar and works with a local Git repository, including a linked Git worktree.
@@ -35,7 +37,6 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 3. Pick a commit to see its message and changed paths. A merge shows changes relative to its first parent. Pick a paw to highlight its branch. **Load earlier commits** adds the next page below the newest commits.
 4. **Fetch** updates records from the configured remotes. **Pull** updates the checked-out branch only by fast-forward and requires a clean worktree. **Push** updates only the tracked remote branch when it matches Git’s configured push destination. **Refresh graph** rereads local Git history. Hover or use Tab to read any toolbar action’s help.
 
-The panel uses Orca’s UI language and shows authors, refs, commit messages and file names as Git reports them. It runs independently of Pawprint Board and MCP.
+The panel uses Orca’s UI language and shows authors, refs, commit messages and file names as Git reports them.
 
 [Source and license](NOTICE.md) · [Verification](docs/research/pawprint-gitgraph/README.md) · [Report an issue](https://github.com/yuipan0611/pawprint-git-graph/issues)
-Standalone cat-paw Git graph for Orca. Explore branches, inspect commits and changed files, and fetch, pull or push without installing Pawprint Board.

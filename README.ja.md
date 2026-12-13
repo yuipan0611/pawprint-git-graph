@@ -1,5 +1,7 @@
 # Pawprint GitGraph
 
+![Orca のサイドバーにブランチとマージコミットを表示する Pawprint GitGraph](assets/cover.webp)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 Pawprint GitGraph は、Orca で選択したワークスペースの Git 履歴を、猫の肉球と丸みのある分岐で右サイドバーに表示します。このコンピューター上の Git リポジトリや、Git で作成したリンク付きワークツリーで使えます。
@@ -35,6 +37,6 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 3. コミットを選ぶとメッセージと変更ファイルが表示されます。マージコミットの変更は最初の親を基準にします。肉球を選ぶとブランチが強調されます。「古いコミットを読み込む」で次のページを下に追加します。
 4. **Fetch（フェッチ）** は登録済みのリモートから履歴を取得します。**Pull（プル）** は作業ツリーに変更がない場合に、早送りで更新します。**Push（プッシュ）** は Git のプッシュ先が追跡先と一致する場合に、そのブランチだけを更新します。「グラフを更新」は手元の Git 履歴を読み直します。ツールバーにマウスポインターを合わせるか、Tab でフォーカスすると説明を読めます。
 
-表示言語は Orca に従います。著者名、参照、コミットメッセージ、ファイル名は Git の内容を表示します。Pawprint Board や MCP から独立して動作します。
+表示言語は Orca に従います。著者名、参照、コミットメッセージ、ファイル名は Git の内容を表示します。
 
 [ソースとライセンス](NOTICE.md) · [検証記録](docs/research/pawprint-gitgraph/README.md) · [問題を報告](https://github.com/yuipan0611/pawprint-git-graph/issues)

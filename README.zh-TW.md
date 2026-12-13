@@ -1,5 +1,7 @@
 # Pawprint GitGraph
 
+![Pawprint GitGraph 在 Orca 側欄顯示分支和合併提交明細](assets/cover.webp)
+
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 Pawprint GitGraph 在 Orca 右側欄，以貓掌和圓角分岔呈現選取工作區的 Git 提交紀錄。支援本機 Git 儲存庫及透過 Git 建立的連結工作樹。
@@ -35,6 +37,6 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 3. 點選提交，便可查看訊息和變更檔案。合併提交會以第一個父提交為比較基準。點選貓掌可標示分支。用「載入較早的提交」在最新紀錄下方接續下一頁。
 4. 「Fetch・擷取」更新已設定的遠端紀錄。「Pull・拉取」只允許快轉，工作樹乾淨時才會更新目前的分支和檔案。「Push・推送」會比對 Git 設定的推送目的地，符合上游才會推送，且只更新該分支。「重新整理圖表」會重讀已有的 Git 紀錄。游標停留在工具列按鈕，或用 Tab 聚焦，即可查看說明。
 
-面板會跟隨 Orca 的介面語言，並依 Git 原文顯示作者、參照、提交訊息及檔名。可獨立於 Pawprint Board 及 MCP 使用。
+面板會跟隨 Orca 的介面語言，並依 Git 原文顯示作者、參照、提交訊息及檔名。
 
 [來源與授權](NOTICE.md) · [驗收紀錄](docs/research/pawprint-gitgraph/README.md) · [回報問題](https://github.com/yuipan0611/pawprint-git-graph/issues)
