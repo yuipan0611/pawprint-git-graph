@@ -39,6 +39,12 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 
 面板使用 Orca 的界面语言，并按 Git 原文显示作者、引用、提交说明和文件名。
 
+### 开发版本的工作区操作
+
+选中提交，点击 **从此提交创建分支**，再输入工作区名称。Orca 会从此提交创建并打开新工作树，当前工作树的未提交更改会留在原处。如果同一项目的另一个工作区已检出该提交上的本地分支，点击分支名称旁的 **打开工作区** 即可前往。
+
+这两项操作使用 Orca 的 `workspace:create` 和 `workspace:write` 权限。Orca 根据工作区名称和项目设置生成新分支名称。
+
 ## 浅色模式与猫爪设计
 
 ![Pawprint GitGraph 浅色模式，显示合并提交和两个更改的文件](docs/research/pawprint-gitgraph/light-mode.webp)

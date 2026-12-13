@@ -72,6 +72,9 @@ test('all four UI locales supply independent action, failure and commit detail c
     assert.ok(Object.values(toolbar.tools).every(([name, help]) => name && help))
     assert.ok(Object.values(toolbar.status).every(Boolean))
     assert.ok(panel.more[1] && panel.clear[1] && panel.detailError && panel.firstParent)
+    for (const help of [panel.createBranch, panel.openWorkspace, panel.worktreeName, panel.confirmCreate, panel.cancelCreate]) {
+      assert.ok(help.every(Boolean))
+    }
   }
   assert.equal(new Set(tags.map(tag => panelCopy(tag).details)).size, 4)
   assert.equal(new Set(tags.map(tag => gitCopy(tag).status.pushMismatch)).size, 4)

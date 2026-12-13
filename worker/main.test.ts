@@ -50,12 +50,14 @@ function fixture() {
   return { root, repo, empty, plain, peer, bare, setupRemote, cleanup: () => rmSync(root, { recursive: true, force: true }) }
 }
 
-function targetHost(repo: string, id = 'demo') {
-  const row = { id, kind: 'worktree', path: repo, name: 'Demo', branch: 'main', hostId: 'local' }
+type Worktree = { id: string; path: string; name: string; branch: string; projectId: string; hostId: string }
+
+function targetHost(repo: string, id = 'demo', peers: Worktree[] = []) {
+  const row = { id, kind: 'worktree', path: repo, name: 'Demo', branch: 'main', hostId: 'local', projectId: 'demo-project' }
   return mockHost({
     results: {
       'workspace.readContext': { workspaceId: id, displayName: row.name, branch: row.branch, terminals: [] },
-      'workspace.list': { workspaces: [row], truncated: false }
+      'workspace.list': { workspaces: [row, ...peers.map(peer => ({ ...peer, kind: 'worktree' }))], truncated: false }
     }
   })
 }
@@ -138,6 +140,64 @@ test('rejects stale workspace keys for all remote actions and checks focus again
     assert.equal(await remoteAction(repo, 'fetch', target, headHash, async () => false), 'moved')
     assert.equal(git(repo, 'rev-parse', 'origin/main'), previous)
     assert.equal(git(repo, 'rev-parse', 'HEAD'), headHash)
+  } finally {
+    fixtureRepo.cleanup()
+  }
+})
+
+test('creates a branch and worktree at the chosen commit through Orca with a dirty source worktree', async () => {
+  const fixtureRepo = fixture()
+  try {
+    const { repo } = fixtureRepo
+    const head = git(repo, 'rev-parse', 'HEAD')
+    const hash = git(repo, 'rev-parse', 'HEAD^')
+    const host = targetHost(repo)
+    host.respond('workspace.create', { workspaceId: 'created' })
+    const running = await mountWorker(worker, { host })
+    const { workspace } = await running.request('git.workspace') as { workspace: GitWorkspace }
+    writeFileSync(repo + '/draft.txt', 'Keep this local')
+    assert.deepEqual(await running.request('git.createBranch', { workspaceKey: workspace.key, hash, name: 'Demo' }), { status: 'nameTaken' })
+    await assert.rejects(running.request('git.createBranch', { workspaceKey: workspace.key, hash: '--all', name: 'Test notes' }), hasCode('invalid_params'))
+    await assert.rejects(running.request('git.createBranch', { workspaceKey: workspace.key, hash: '0'.repeat(40), name: 'Test notes' }))
+    assert.deepEqual(host.callsOf('workspace.create'), [])
+
+    assert.deepEqual(await running.request('git.createBranch', { workspaceKey: workspace.key, hash, name: 'Test notes' }), { status: 'done', workspaceId: 'created' })
+    assert.deepEqual(host.callsOf('workspace.create'), [{
+      projectId: 'demo-project', hostId: 'local', name: 'Test notes', baseBranch: hash, setup: 'skip', open: true
+    }])
+    assert.equal(git(repo, 'rev-parse', 'HEAD'), head)
+    assert.equal(git(repo, 'status', '--porcelain'), '?? draft.txt')
+  } finally {
+    fixtureRepo.cleanup()
+  }
+})
+
+test('opens a matching local worktree only in the same project and rechecks its branch', async () => {
+  const fixtureRepo = fixture()
+  try {
+    const { repo, root } = fixtureRepo
+    const linked = root + '/linked'
+    git(repo, 'worktree', 'add', '-q', linked, 'story/colour')
+    const peer = { id: 'linked', path: linked, name: 'Colour', branch: 'story/colour', projectId: 'demo-project', hostId: 'local' }
+    const host = targetHost(repo, 'demo', [
+      peer,
+      { ...peer, id: 'other-project', branch: 'main', projectId: 'other-project' },
+      { ...peer, id: 'remote', hostId: 'ssh:other', branch: 'remote' }
+    ])
+    host.respond('workspace.open', { opened: true })
+    const running = await mountWorker(worker, { host })
+    const { workspace } = await running.request('git.workspace') as { workspace: GitWorkspace }
+    const controls = await running.request('git.controls', { workspaceKey: workspace.key }) as GitControls
+    assert.deepEqual(controls.workspaceActions?.openBranches, ['story/colour'])
+    const open = (branch: string) => running.request('git.openWorkspace', { workspaceKey: workspace.key, branch })
+    assert.deepEqual(await open('remote'), { status: 'gone' })
+    assert.deepEqual(await open('main'), { status: 'gone' })
+    assert.deepEqual(await open('story/colour'), { status: 'done' })
+    assert.deepEqual(host.callsOf('workspace.open'), [{ workspaceId: 'linked' }])
+
+    git(linked, 'switch', '-qc', 'new-branch')
+    assert.deepEqual(await open('story/colour'), { status: 'gone' })
+    assert.equal(host.callsOf('workspace.open').length, 1)
   } finally {
     fixtureRepo.cleanup()
   }

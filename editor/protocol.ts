@@ -23,9 +23,18 @@ export type GitCommitDetail = {
   filesTotal: number
 }
 
+export type WorkspaceActionStatus = 'done' | 'nameTaken' | 'gone'
+
 export type RemoteAction = 'fetch' | 'pull' | 'push'
 export type GitTarget = { branch: string; remote: string; mergeRef: string }
-export type GitControls = { refs: string[]; head: string; target: GitTarget; headHash: string; upstream?: string }
+export type GitControls = {
+  refs: string[]
+  head: string
+  target: GitTarget
+  headHash: string
+  upstream?: string
+  workspaceActions?: { openBranches: string[] }
+}
 export type ActionStatus = 'done' | 'unchanged' | 'noRemote' | 'noUpstream' | 'pushMismatch' | 'dirty' | 'moved' | 'diverged' | 'busy' | 'failed'
 
 declare module 'orca' {
@@ -35,6 +44,14 @@ declare module 'orca' {
     'git.action': {
       input: { workspaceKey: string; action: RemoteAction; target: GitTarget; headHash: string }
       output: { status: ActionStatus }
+    }
+    'git.createBranch': {
+      input: { workspaceKey: string; hash: string; name: string }
+      output: { status: 'done'; workspaceId: string } | { status: 'nameTaken' }
+    }
+    'git.openWorkspace': {
+      input: { workspaceKey: string; branch: string }
+      output: { status: 'done' | 'gone' }
     }
     'git.history': {
       input: { workspaceKey: string; skip?: number; limit?: number; version?: string; scope?: string }

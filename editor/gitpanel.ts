@@ -1,5 +1,5 @@
 import './protocol'
-import type { GitCommit, GitCommitDetail, GitFileChange, GitControls, GitWorkspace } from './protocol'
+import type { GitCommit, GitCommitDetail, GitFileChange, GitControls, GitWorkspace, WorkspaceActionStatus } from './protocol'
 import { gitCopy, type Tool } from './git-copy'
 import { panelCopy } from './panel-copy'
 import { commitRefs, refGroups, refBadge, attachRefHelp } from './git-refs'
@@ -143,8 +143,93 @@ export function createGitPanel(host: typeof orca): GitPanel {
   const resultLine = el('div', 'git-result')
   resultLine.setAttribute('role', 'status')
   header.append(workspaceName, targetLine)
-  element.append(header, toolbar.bar, resultLine)
+  let branchHash: string | undefined
+  const branchForm = el('form', 'git-create-branch')
+  branchForm.hidden = true
+  const branchLabel = el('label')
+  branchLabel.textContent = labels.worktreeName[0]
+  const branchBase = el('div', 'git-card-meta')
+  const branchName = el('input')
+  branchName.id = 'git-worktree-name'
+  branchName.required = true
+  branchName.maxLength = 100
+  branchName.autocomplete = 'off'
+  branchLabel.htmlFor = branchName.id
+  const nameHelp = note(labels.worktreeName[1])
+  nameHelp.id = 'git-worktree-name-help'
+  branchName.setAttribute('aria-describedby', nameHelp.id)
+  const formActions = el('div', 'git-branch-actions')
+  const confirm = el('button', 'btn')
+  confirm.type = 'submit'
+  confirm.textContent = labels.confirmCreate[0]
+  controlHelp(confirm, labels.confirmCreate)
+  const cancel = actionButton(labels.cancelCreate[0], labels.cancelCreate, () => closeBranchForm(true), 'git-branch-action')
+  formActions.append(confirm, cancel.wrap)
+  branchForm.append(branchBase, branchLabel, branchName, nameHelp, formActions)
+  element.append(header, toolbar.bar, resultLine, branchForm)
   const dismissRefHelp = attachRefHelp(element)
+
+  branchForm.addEventListener('submit', event => {
+    event.preventDefault()
+    const hash = branchHash
+    const name = branchName.value.trim()
+    if (!hash) return
+    if (!name) {
+      feedback = resultLine.textContent = labels.branchNameInvalid
+      branchName.focus()
+      return
+    }
+    void workspaceAction('create', workspaceKey =>
+      plugin.request('git.createBranch', { workspaceKey, hash, name }, { timeoutMs: 120000 }))
+  })
+  branchName.addEventListener('input', () => {
+    feedback = resultLine.textContent = ''
+  })
+  branchForm.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !working) {
+      event.preventDefault()
+      closeBranchForm(true)
+    }
+  })
+
+  function closeBranchForm(restoreFocus = false) {
+    branchHash = undefined
+    branchForm.hidden = true
+    branchForm.reset()
+    if (restoreFocus) element.querySelector<HTMLElement>('[data-focus-key="create-branch"]')?.focus()
+  }
+
+  async function workspaceAction(kind: 'create' | 'open', action: (workspaceKey: string) => Promise<{ status: WorkspaceActionStatus }>) {
+    if (!workspace || loading || working) return
+    const epoch = workspaceEpoch
+    working = true
+    feedback = copy.working
+    render()
+    try {
+      const { status } = await action(workspace.key)
+      if (epoch !== workspaceEpoch) return
+      if (status === 'nameTaken') feedback = labels.branchNameTaken
+      else if (status === 'gone') feedback = labels.workspaceGone
+      else if (kind === 'create') {
+        closeBranchForm()
+        feedback = labels.branchCreated
+        await loadHistory('refresh')
+      } else feedback = labels.workspaceOpened
+    } catch (error) {
+      if (epoch !== workspaceEpoch) return
+      const code = (error as { code?: string }).code
+      if (code === 'workspace_changed') feedback = labels.workspaceChanged
+      else if (code === 'rate_limited') feedback = copy.status.busy
+      else if (code === 'capability_denied' || code === 'consent_required') feedback = labels.workspaceActionConsent
+      else feedback = labels.workspaceActionError
+    } finally {
+      if (epoch === workspaceEpoch) {
+        working = false
+        render()
+        if (kind === 'create' && !branchForm.hidden) branchName.focus({ preventScroll: true })
+      }
+    }
+  }
 
   async function perform(tool: Tool, value?: string) {
     if (working || loading) return
@@ -216,6 +301,7 @@ export function createGitPanel(host: typeof orca): GitPanel {
     reads.abort()
     reads = new AbortController()
     workspace = null
+    closeBranchForm()
     scope = 'auto'
     controls = undefined
     working = false
@@ -327,6 +413,9 @@ export function createGitPanel(host: typeof orca): GitPanel {
     targetLine.textContent = local + tracking
     targetLine.title = local ? copy.ready + ' · ' + local + tracking : ''
     resultLine.textContent = feedback
+    branchName.disabled = working
+    confirm.disabled = working || loading !== null
+    cancel.control.disabled = working
     const body = el('div', 'git-scroll')
     element.append(body)
     if (layout && commits.length) {
@@ -489,6 +578,40 @@ export function createGitPanel(host: typeof orca): GitPanel {
       card.append(refs)
     }
 
+    const actions = controls?.workspaceActions
+    if (actions) {
+      const actionRow = el('div', 'git-branch-actions')
+      const create = actionButton(labels.createBranch[0], labels.createBranch, () => {
+        if (branchHash === commit.hash) {
+          branchName.focus()
+          return
+        }
+        branchHash = commit.hash
+        branchBase.textContent = `${labels.branchBase} · ${commit.hash.slice(0, 8)} · ${commit.subject || labels.noMessage}`
+        branchBase.title = commit.hash
+        feedback = resultLine.textContent = ''
+        branchForm.reset()
+        branchForm.hidden = false
+        branchName.focus()
+      }, 'git-branch-action')
+      create.control.dataset.focusKey = 'create-branch'
+      create.control.disabled = working || loading !== null
+      actionRow.append(create.wrap)
+      const branches = commit.refs
+        .filter(ref => ref.startsWith('refs/heads/'))
+        .map(ref => ref.slice('refs/heads/'.length))
+        .filter(branch => actions.openBranches.includes(branch))
+      for (const [index, branch] of [...new Set(branches)].entries()) {
+        const text = `${labels.openWorkspace[0]} · ${branch}`
+        const open = actionButton(text, [text, labels.openWorkspace[1]], () => void workspaceAction('open', workspaceKey =>
+          plugin.request('git.openWorkspace', { workspaceKey, branch }, { timeoutMs: 15000 })), 'git-branch-action')
+        open.control.dataset.focusKey = `open-workspace-${index}`
+        open.control.disabled = working || loading !== null
+        actionRow.append(open.wrap)
+      }
+      card.append(actionRow)
+    }
+
     if (detail === undefined || detail === 'loading') {
       card.append(note(labels.detailLoading))
     } else if (detail === 'failed') {
@@ -555,6 +678,7 @@ export function createGitPanel(host: typeof orca): GitPanel {
   }
 
   function select(key: string | undefined) {
+    if (!working) closeBranchForm()
     selected = key === selected && !picked ? undefined : key
     picked = undefined
     reveal = true
@@ -568,6 +692,7 @@ export function createGitPanel(host: typeof orca): GitPanel {
     const pathIndex = layout.cells[row].path
     const path = layout.paths.find((candidate) => candidate.index === pathIndex)
     if (!path) return
+    if (!working) closeBranchForm()
     if (picked === commit.hash || (!picked && shownCommit()?.row === row)) {
       selected = undefined
       picked = undefined
@@ -620,11 +745,15 @@ function actionButton(text: string, help: [string, string], run: () => void, cla
   control.type = 'button'
   control.textContent = text
   control.setAttribute('aria-label', help[0])
-  control.dataset.refNames = help[1]
-  control.dataset.refLabel = help[0]
+  controlHelp(control, help)
   control.addEventListener('click', run)
   wrap.append(control)
   return { wrap, control }
+}
+
+function controlHelp(control: HTMLElement, help: [string, string]) {
+  control.dataset.refNames = help[1]
+  control.dataset.refLabel = help[0]
 }
 
 function round(value: number): number {

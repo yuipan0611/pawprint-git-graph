@@ -42,5 +42,9 @@
       }
     ]
   },
-  "capabilities": [{ "kind": "workspace:read" }]
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:create" },
+    { "kind": "workspace:write" }
+  ]
 }

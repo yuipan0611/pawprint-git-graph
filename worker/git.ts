@@ -132,6 +132,15 @@ export async function requireGitWorktree(path: string, signal?: AbortSignal): Pr
   throw Object.assign(new Error('The workspace is not a Git worktree root.'), { code: 'not_git' })
 }
 
+export async function requireCommit(path: string, hash: string, signal?: AbortSignal): Promise<void> {
+  const resolved = await runGit(path, ['rev-parse', '--verify', '--end-of-options', `${hash}^{commit}`], signal, 'Git could not find that commit.')
+  if (resolved.trim() !== hash) throw Object.assign(new Error('The selected object is not a commit.'), { code: 'invalid_params' })
+}
+
+export async function currentBranch(path: string, signal?: AbortSignal): Promise<string> {
+  return (await runGit(path, ['symbolic-ref', '--quiet', 'HEAD'], signal, 'Git could not find the worktree branch.')).trim()
+}
+
 export async function readHistory(
   repoPath: string,
   options: { skip: number; limit: number; version?: string; scope?: string; signal?: AbortSignal }

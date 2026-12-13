@@ -39,6 +39,12 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 
 The panel uses Orca’s UI language and shows authors, refs, commit messages and file names as Git reports them.
 
+### Workspace actions in development builds
+
+Select a commit and choose **Create branch from this commit**. Enter a workspace name and Orca opens a new worktree at that commit. The current worktree keeps its uncommitted changes. When a local branch at the selected commit is already checked out in another workspace of the same project, choose **Open workspace** next to its name.
+
+These actions use Orca's `workspace:create` and `workspace:write` permissions. Orca names the new branch using the workspace name and the project settings.
+
 ## Light mode and cat-paw designs
 
 ![Pawprint GitGraph in light mode with a branch merge selected and its two changed files visible](docs/research/pawprint-gitgraph/light-mode.webp)
