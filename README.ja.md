@@ -39,4 +39,20 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 
 表示言語は Orca に従います。著者名、参照、コミットメッセージ、ファイル名は Git の内容を表示します。
 
+## ライトモードと肉球のデザイン
+
+![ライトモードの Pawprint GitGraph。マージコミットと変更された 2 つのファイルを表示](docs/research/pawprint-gitgraph/light-mode.webp)
+
+上のダークモードのデモと同じ Field Notes のマージを、模擬 Orca ホストとプラグインパネルを使って Chromium で撮影しました。
+
+### 初期の毛柄とブランチのデザイン
+
+初期案では、茶トラ、サバトラ、黒猫、白猫、ハチワレ、三毛の 6 種類の毛柄でブランチを区別しています。図の下半分は、離れたブランチで同じ毛柄を使う例です。
+
+![6 種類の肉球の毛柄の原案と 8 本のブランチを描いた Git グラフ](docs/design/pawprint-gitgraph/cat-paw-coat-study.webp)
+
+![まっすぐなブランチとゆるい曲線のブランチを比較した初期案](docs/design/pawprint-gitgraph/branch-shape-study.webp)
+
+[白、紙色、ダークの背景で描いた 6 種類の毛柄の比較](docs/design/pawprint-gitgraph/coat-review.webp) · [Pawprint Board の元のデザイン資料](https://github.com/yuipan0611/pawprint-board/tree/af4090fc6366b6b911e72847d95b7da1c031020a/docs/design/pawprint-board)
+
 [ソースとライセンス](NOTICE.md) · [検証記録](docs/research/pawprint-gitgraph/README.md) · [問題を報告](https://github.com/yuipan0611/pawprint-git-graph/issues)

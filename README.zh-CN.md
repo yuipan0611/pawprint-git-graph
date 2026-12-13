@@ -39,4 +39,20 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 
 面板使用 Orca 的界面语言，并按 Git 原文显示作者、引用、提交说明和文件名。
 
+## 浅色模式与猫爪设计
+
+![Pawprint GitGraph 浅色模式，显示合并提交和两个更改的文件](docs/research/pawprint-gitgraph/light-mode.webp)
+
+浅色预览和上方的深色演示使用同一条 Field Notes 合并提交，由插件面板搭配模拟 Orca 主机在 Chromium 中截取。
+
+### 早期花色与分支设计
+
+原稿用橘虎斑、灰虎斑、黑猫、白猫、奶牛猫和三花六款猫爪区分分支。图的下半部分展示了如何在相隔较远的分支重复使用花色。
+
+![六种猫爪花色原稿和八条分支的 Git 示例](docs/design/pawprint-gitgraph/cat-paw-coat-study.webp)
+
+![猫爪分支的直线与平缓曲线早期对比图](docs/design/pawprint-gitgraph/branch-shape-study.webp)
+
+[六种花色在白色、暖纸色和深色背景下的渲染对比](docs/design/pawprint-gitgraph/coat-review.webp) · [Pawprint Board 原始设计资料](https://github.com/yuipan0611/pawprint-board/tree/af4090fc6366b6b911e72847d95b7da1c031020a/docs/design/pawprint-board)
+
 [来源与许可证](NOTICE.md) · [验收记录](docs/research/pawprint-gitgraph/README.md) · [报告问题](https://github.com/yuipan0611/pawprint-git-graph/issues)

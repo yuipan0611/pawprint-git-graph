@@ -39,4 +39,20 @@ orca plugin install yuipan0611/pawprint-git-graph@v0.1.1
 
 The panel uses Orca’s UI language and shows authors, refs, commit messages and file names as Git reports them.
 
+## Light mode and cat-paw designs
+
+![Pawprint GitGraph in light mode with a branch merge selected and its two changed files visible](docs/research/pawprint-gitgraph/light-mode.webp)
+
+The light-mode preview shows the same Field Notes merge example as the dark demo above, using the plugin panel and a simulated Orca host in Chromium.
+
+### Early coat and branch studies
+
+The original palette uses ginger tabby, gray tabby, black, white, tuxedo, and calico coats to distinguish branches. The lower half shows how coats can be reused on branches further apart.
+
+![Original palette study showing six named cat-paw coats and an eight-branch Git graph](docs/design/pawprint-gitgraph/cat-paw-coat-study.webp)
+
+![Early comparison of straight and gently curved cat-paw branches](docs/design/pawprint-gitgraph/branch-shape-study.webp)
+
+[Six-coat rendering review on white, paper, and dark backgrounds](docs/design/pawprint-gitgraph/coat-review.webp) · [Original Pawprint Board design archive](https://github.com/yuipan0611/pawprint-board/tree/af4090fc6366b6b911e72847d95b7da1c031020a/docs/design/pawprint-board)
+
 [Source and license](NOTICE.md) · [Verification](docs/research/pawprint-gitgraph/README.md) · [Report an issue](https://github.com/yuipan0611/pawprint-git-graph/issues)
