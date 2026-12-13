@@ -1,6 +1,6 @@
 # Pawprint GitGraph
 
-![Orca のサイドバーにブランチとマージコミットを表示する Pawprint GitGraph](assets/cover.webp)
+![Orca のサイドバーにブランチとマージコミットを表示する Pawprint GitGraph](assets/merge-demo.webp)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 

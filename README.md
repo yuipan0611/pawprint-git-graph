@@ -1,6 +1,6 @@
 # Pawprint GitGraph
 
-![Pawprint GitGraph exploring branches and merge details in the Orca sidebar](assets/cover.webp)
+![Pawprint GitGraph exploring branches and merge details in the Orca sidebar](assets/merge-demo.webp)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 

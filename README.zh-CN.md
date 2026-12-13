@@ -1,6 +1,6 @@
 # Pawprint GitGraph
 
-![Pawprint GitGraph 在 Orca 侧栏显示分支和合并提交详情](assets/cover.webp)
+![Pawprint GitGraph 在 Orca 侧栏显示分支和合并提交详情](assets/merge-demo.webp)
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
